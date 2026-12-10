@@ -449,7 +449,7 @@ figcaption, .footer-contact, .placeholder-label, .stamp, .form-note,
 
 /* Placeholder entry for an unfinished project: no image, just a
    thin cobalt-outlined rectangle sized to match the other project
-   media slots. */
+   media slots. (Retained in case a future project needs it.) */
 .work-placeholder {
   width: 100%;
   max-width: 65vw;
@@ -486,6 +486,39 @@ figcaption, .footer-contact, .placeholder-label, .stamp, .form-note,
   border: 2px dashed var(--red-bright);
 }
 .placeholder-label { color: var(--red); padding: 1rem; }
+
+/* ---------- PROJECT COVER PLACEHOLDER
+   Used when a project's cover image has not yet been supplied:
+   unlike the natural-aspect-ratio .collage-frame, this variant
+   reserves an explicit aspect-ratio box with a quiet background
+   so the layout holds steady until the real photograph arrives. */
+.collage-frame.cover-placeholder {
+  aspect-ratio: 4 / 5;
+  max-width: 32vw;
+  background: var(--bg-soft);
+  border: 1px solid var(--line);
+}
+.collage-frame.cover-placeholder img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+@media (max-width: 767px) {
+  .collage-frame.cover-placeholder { max-width: 70vw; }
+}
+
+/* Wraps a project-hero's cover image so it sits between the title
+   block and the statement on individual project pages. */
+.project-cover-frame {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  margin-block: clamp(1.5rem, 4vw, 2.5rem);
+}
+.project-cover-frame .collage-frame.cover-placeholder { max-width: 46vw; }
+@media (max-width: 767px) {
+  .project-cover-frame .collage-frame.cover-placeholder { max-width: 100%; }
+}
 
 .work-text { max-width: 60ch; }
 .work-text h3 {
